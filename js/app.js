@@ -1,6 +1,7 @@
 window.App = (() => {
   const { PART_DEFS, INITIAL_STATS } = window.DMARCHX_CONFIG;
-  const { scene, camera, renderer, partGroups, animRefs } = window.SceneEngine;
+  const { scene, camera, renderer, partGroups, animRefs, updateDamping, resetCamera } = window.SceneEngine;
+
 
   const state = {
     installed: new Set(),
@@ -24,6 +25,7 @@ window.App = (() => {
 
   // Exclusive mobile drawers (Zero Overlap)
   function openPanel(side) {
+    renderUI(); // Ensure panel content is always freshly rendered when opened
     const left = document.getElementById('leftPanel');
     const right = document.getElementById('rightPanel');
     const backdrop = document.getElementById('drawerBackdrop');
@@ -138,6 +140,9 @@ window.App = (() => {
     const dt = Math.min(clock.getDelta(), 0.05);
     const t = clock.elapsedTime;
 
+    // Smooth damped orbit, pan & pinch zoom
+    if (typeof updateDamping === 'function') updateDamping();
+
     if (animRefs.feederArm && state.running) animRefs.feederArm.rotation.y = Math.sin(t * 2.1) * 0.55 - 0.15;
     if (p1Anim > 0 && animRefs.pusher1) { p1Anim = Math.max(0, p1Anim - dt * 3); animRefs.pusher1.position.z = -1.05 + Math.sin(p1Anim * Math.PI) * 0.95; }
     if (p2Anim > 0 && animRefs.pusher2) { p2Anim = Math.max(0, p2Anim - dt * 3); animRefs.pusher2.position.z = -1.05 + Math.sin(p2Anim * Math.PI) * 0.95; }
@@ -164,7 +169,18 @@ window.App = (() => {
     renderer.render(scene, camera);
   }
 
-  autoAssemble();
+  // Ensure initial UI & autofit run cleanly after DOM ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => {
+      autoAssemble();
+      resetCamera();
+      renderUI();
+    });
+  } else {
+    autoAssemble();
+    resetCamera();
+    renderUI();
+  }
   animate();
 
   return { openPanel, closePanels, autoAssemble, togglePart, clearAssembly, setMode, toggleSimulation, spawnWorkpiece, setNextType };
