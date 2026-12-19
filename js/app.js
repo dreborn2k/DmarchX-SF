@@ -1,4 +1,3 @@
-javascript
 window.App = (() => {
   const { PART_DEFS, INITIAL_STATS } = window.DMARCHX_CONFIG;
   const { scene, camera, renderer, partGroups, animRefs } = window.SceneEngine;
