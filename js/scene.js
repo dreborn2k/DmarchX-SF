@@ -1,4 +1,3 @@
-```javascript
 window.SceneEngine = (() => {
   const container = document.getElementById('viewport');
   const scene = new THREE.Scene();
@@ -162,4 +161,3 @@ window.SceneEngine = (() => {
     resetCamera: () => { theta = 0.62; phi = 0.95; radius = 17.5; updateCam(); }
   };
 })();
-```
