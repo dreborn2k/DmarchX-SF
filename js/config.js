@@ -18,4 +18,3 @@ window.DMARCHX_CONFIG = {
     trays: 0
   }
 };
-```
