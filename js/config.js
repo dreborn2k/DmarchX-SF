@@ -1,4 +1,4 @@
-```javascript
+javascript
 window.DMARCHX_CONFIG = {
   PART_DEFS: [
     { id: 'conveyor',  name: 'Konveyor Mini 2020',     desc: 'Belt PVC + Motor GA25 24V' },
