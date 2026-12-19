@@ -1,4 +1,4 @@
-```javascript
+javascript
 window.App = (() => {
   const { PART_DEFS, INITIAL_STATS } = window.DMARCHX_CONFIG;
   const { scene, camera, renderer, partGroups, animRefs } = window.SceneEngine;
@@ -170,4 +170,3 @@ window.App = (() => {
 
   return { openPanel, closePanels, autoAssemble, togglePart, clearAssembly, setMode, toggleSimulation, spawnWorkpiece, setNextType };
 })();
-```
